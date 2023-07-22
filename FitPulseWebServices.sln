@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.33529.622
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthenticationService", "AuthenticationService\AuthenticationService.csproj", "{779B8AF1-9322-4981-B9CC-1384494CA5B6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CheatMealService", "CheatMealService\CheatMealService.csproj", "{6E33D39F-BB24-432B-9742-512ACCB366D9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkoutService", "WorkoutService\WorkoutService.csproj", "{EDD891FE-CBC8-4455-8FEC-9EF0297C67E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReportService", "ReportService\ReportService.csproj", "{8EEA3271-E2DF-46BA-97AF-824870EB0D98}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{779B8AF1-9322-4981-B9CC-1384494CA5B6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{779B8AF1-9322-4981-B9CC-1384494CA5B6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{779B8AF1-9322-4981-B9CC-1384494CA5B6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{779B8AF1-9322-4981-B9CC-1384494CA5B6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E33D39F-BB24-432B-9742-512ACCB366D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E33D39F-BB24-432B-9742-512ACCB366D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E33D39F-BB24-432B-9742-512ACCB366D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E33D39F-BB24-432B-9742-512ACCB366D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EDD891FE-CBC8-4455-8FEC-9EF0297C67E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EDD891FE-CBC8-4455-8FEC-9EF0297C67E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EDD891FE-CBC8-4455-8FEC-9EF0297C67E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EDD891FE-CBC8-4455-8FEC-9EF0297C67E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8EEA3271-E2DF-46BA-97AF-824870EB0D98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8EEA3271-E2DF-46BA-97AF-824870EB0D98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8EEA3271-E2DF-46BA-97AF-824870EB0D98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8EEA3271-E2DF-46BA-97AF-824870EB0D98}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F70518FA-74F4-4E93-B15D-649BEE31ECC9}
+	EndGlobalSection
+EndGlobal
