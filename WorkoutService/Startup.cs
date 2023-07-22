@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -10,6 +11,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using WorkoutService.DBContext;
+using WorkoutService.WorkoutSessionData;
 
 namespace WorkoutService
 {
@@ -26,6 +29,8 @@ namespace WorkoutService
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddControllers();
+            services.AddDbContextPool<DatabaseContext>(options => options.UseSqlServer(Configuration.GetConnectionString("DefualtConnectionString")));
+            services.AddScoped<IWorkoutSession, DBWorkoutSessionData>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
