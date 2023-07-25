@@ -10,7 +10,7 @@ namespace CheatMealService.CheatMealData
     {
         List<CheatMeal> GetCheatMeals();
 
-        CheatMeal GetCheatMeal(Guid id);
+        CheatMeal GetCheatMeal(int id);
 
         CheatMeal AddCheatMeal(CheatMeal cheatMeal);
 

@@ -46,7 +46,7 @@ namespace WorkoutService.WorkoutSessionData
             return existingWorkoutSession;
         }
 
-        public WorkoutSession GetWorkoutSession(Guid id)
+        public WorkoutSession GetWorkoutSession(int id)
         {
             return _workoutDBContext.WorkoutSessions.Find(id);
         }

@@ -7,11 +7,11 @@ using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using WorkoutService.DBContext;
 
-namespace WorkoutService.Migrations
+namespace WorkoutSessionService.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20230722104241_ini")]
-    partial class ini
+    [Migration("20230725193646_iniitt")]
+    partial class iniitt
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -23,9 +23,10 @@ namespace WorkoutService.Migrations
 
             modelBuilder.Entity("WorkoutService.Models.WorkoutSession", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
                     b.Property<double>("CaloryPerMinute")
                         .HasColumnType("float");

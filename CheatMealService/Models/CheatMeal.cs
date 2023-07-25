@@ -7,7 +7,7 @@ namespace CheatMealService.Models
 {
     public class CheatMeal
     {
-        public Guid Id { get; set; }
+        public int Id { get; set; }
 
         public string UId { get; set; }
 

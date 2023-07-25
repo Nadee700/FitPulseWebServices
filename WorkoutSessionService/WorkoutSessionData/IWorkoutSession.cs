@@ -10,7 +10,7 @@ namespace WorkoutService.WorkoutSessionData
     {
         List<WorkoutSession> GetWorkoutSessions();
 
-        WorkoutSession GetWorkoutSession(Guid id);
+        WorkoutSession GetWorkoutSession(int id);
 
         WorkoutSession AddWorkoutSession(WorkoutSession workoutSession);
 

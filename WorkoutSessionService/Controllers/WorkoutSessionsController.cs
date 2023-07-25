@@ -29,7 +29,7 @@ namespace WorkoutService.Controllers
 
         [HttpGet]
         [Route("api/[controller]/{id}")]
-        public IActionResult GetWorkoutSession(Guid id)
+        public IActionResult GetWorkoutSession(int id)
         {
             var workoutSession = _workoutSessionData.GetWorkoutSession(id);
 
@@ -56,7 +56,7 @@ namespace WorkoutService.Controllers
 
         [HttpPut]
         [Route("api/[controller]/{id}")]
-        public IActionResult EditWorkoutSession(Guid id, [FromBody] WorkoutSession workoutSession)
+        public IActionResult EditWorkoutSession(int id, [FromBody] WorkoutSession workoutSession)
         {
             if (workoutSession == null)
             {
@@ -76,7 +76,7 @@ namespace WorkoutService.Controllers
 
         [HttpDelete]
         [Route("api/[controller]/{id}")]
-        public IActionResult DeleteWorkoutSession(Guid id)
+        public IActionResult DeleteWorkoutSession(int id)
         {
             var existingWorkoutSession = _workoutSessionData.GetWorkoutSession(id);
             if (existingWorkoutSession == null)

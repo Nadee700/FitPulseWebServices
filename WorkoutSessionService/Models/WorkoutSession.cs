@@ -7,7 +7,7 @@ namespace WorkoutService.Models
 {
     public class WorkoutSession
     {
-        public Guid Id { get; set; }
+        public int Id { get; set; }
         public double Distance { get; set; }
         public double Duration { get; set; }
         public double CaloryPerMinute { get; set; }

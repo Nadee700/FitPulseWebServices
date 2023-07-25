@@ -16,7 +16,6 @@ namespace CheatMealService.CheatMealData
         }
         public CheatMeal AddCheatMeal(CheatMeal cheatMeal)
         {
-            cheatMeal.Id = Guid.NewGuid();
             _cheatMealContext.CheatMeals.Add(cheatMeal);
             _cheatMealContext.SaveChanges();
             return cheatMeal;
@@ -50,7 +49,7 @@ namespace CheatMealService.CheatMealData
             return existingCheatMeal;
         }
 
-        public CheatMeal GetCheatMeal(Guid id)
+        public CheatMeal GetCheatMeal(int id)
         {
             return _cheatMealContext.CheatMeals.SingleOrDefault(x => x.Id == id);
         }

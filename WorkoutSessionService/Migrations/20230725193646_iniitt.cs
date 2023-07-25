@@ -1,9 +1,9 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace WorkoutService.Migrations
+namespace WorkoutSessionService.Migrations
 {
-    public partial class ini : Migration
+    public partial class iniitt : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -11,7 +11,8 @@ namespace WorkoutService.Migrations
                 name: "WorkoutSessions",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(nullable: false),
+                    Id = table.Column<int>(nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     Distance = table.Column<double>(nullable: false),
                     Duration = table.Column<double>(nullable: false),
                     CaloryPerMinute = table.Column<double>(nullable: false),

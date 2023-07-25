@@ -11,12 +11,12 @@ public class MockCheatMealData : ICheatMealData
     {
         new CheatMeal()
         {
-            Id = Guid.NewGuid(),
+            Id = 1,
             MealName = "cheat Data"
         },
        new CheatMeal()
         {
-            Id = Guid.NewGuid(),
+            Id = 2,
             MealName = "cheat Data"
         }
 
@@ -24,7 +24,7 @@ public class MockCheatMealData : ICheatMealData
 
     public CheatMeal AddCheatMeal(CheatMeal cheatMeal)
     {
-        cheatMeal.Id = Guid.NewGuid();
+        cheatMeal.Id = 2;
         cheatMeals.Add(cheatMeal);
         return cheatMeal;
     }
@@ -55,7 +55,7 @@ public class MockCheatMealData : ICheatMealData
         return cheatMeals;
     }
 
-    public CheatMeal GetCheatMeal(Guid id)
+    public CheatMeal GetCheatMeal(int id)
     {
         return cheatMeals.SingleOrDefault(x => x.Id == id);
     }

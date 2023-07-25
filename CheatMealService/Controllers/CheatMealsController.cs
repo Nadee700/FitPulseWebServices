@@ -29,7 +29,7 @@ namespace CheatMealService.Controllers
 
         [HttpGet]
         [Route("api/[controller]/{id}")]
-        public IActionResult GetCheatMeal(Guid id)
+        public IActionResult GetCheatMeal(int id)
         {
             var cheatMeal = _cheatMealData.GetCheatMeal(id);
 
@@ -45,13 +45,38 @@ namespace CheatMealService.Controllers
         [Route("api/[controller]")]
         public IActionResult AddCheatMeal([FromBody] CheatMeal cheatMeal)
         {
-            var addedCheatMeal = _cheatMealData.AddCheatMeal(cheatMeal);
-            return CreatedAtAction(nameof(GetCheatMeal), new { id = addedCheatMeal.Id }, addedCheatMeal);
+            if (cheatMeal == null)
+            {
+                return BadRequest("CheatMeal data is missing. Please provide the required information.");
+            }
+
+            // You can add more specific validations for the properties of CheatMeal if needed.
+            if (string.IsNullOrEmpty(cheatMeal.MealName))
+            {
+                return BadRequest("The Name field is required.");
+            }
+
+            // If other properties have specific requirements, add their validations here.
+
+            try
+            {
+                var addedCheatMeal = _cheatMealData.AddCheatMeal(cheatMeal);
+                return CreatedAtAction(nameof(GetCheatMeal), new { id = addedCheatMeal.Id }, addedCheatMeal);
+            }
+            catch (Exception ex)
+            {
+                // Log the exception for further investigation (optional but recommended)
+                // logger.LogError(ex, "An error occurred while processing the request.");
+
+                // Return a 500 Internal Server Error with the specific error code and reason
+                return StatusCode(500, $"Error: {ex.HResult}, Reason: {ex.Message}");
+            }
         }
+
 
         [HttpPut]
         [Route("api/[controller]/{id}")]
-        public IActionResult EditCheatMeal(Guid id, [FromBody] CheatMeal cheatMeal)
+        public IActionResult EditCheatMeal(int id, [FromBody] CheatMeal cheatMeal)
         {
             var existingCheatMeal = _cheatMealData.GetCheatMeal(id);
             if (existingCheatMeal == null)
@@ -66,7 +91,7 @@ namespace CheatMealService.Controllers
 
         [HttpDelete]
         [Route("api/[controller]/{id}")]
-        public IActionResult DeleteCheatMeal(Guid id)
+        public IActionResult DeleteCheatMeal(int id)
         {
             var existingCheatMeal = _cheatMealData.GetCheatMeal(id);
             if (existingCheatMeal == null)
