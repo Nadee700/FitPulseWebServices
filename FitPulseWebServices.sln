@@ -3,13 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.33529.622
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CheatMealService", "CheatMealService\CheatMealService.csproj", "{6E33D39F-BB24-432B-9742-512ACCB366D9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CheatMealService", "CheatMealService\CheatMealService.csproj", "{6E33D39F-BB24-432B-9742-512ACCB366D9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkoutService", "WorkoutService\WorkoutService.csproj", "{EDD891FE-CBC8-4455-8FEC-9EF0297C67E7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WorkoutService", "WorkoutService\WorkoutService.csproj", "{EDD891FE-CBC8-4455-8FEC-9EF0297C67E7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReportService", "ReportService\ReportService.csproj", "{8EEA3271-E2DF-46BA-97AF-824870EB0D98}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ReportService", "ReportService\ReportService.csproj", "{8EEA3271-E2DF-46BA-97AF-824870EB0D98}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FitPulse_Authentication_Service", "..\..\FitPulse_Web_Services\FitPulse_Authentication_Service\FitPulse_Authentication_Service.csproj", "{F95CEA76-EB13-4C88-9FE4-F7244DE16E3D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FitPulse_Authentication_Service", "FitPulse_Authentication_Service\FitPulse_Authentication_Service.csproj", "{F247757A-B606-4C63-904B-AFCDEE5088C0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,10 +29,10 @@ Global
 		{8EEA3271-E2DF-46BA-97AF-824870EB0D98}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8EEA3271-E2DF-46BA-97AF-824870EB0D98}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8EEA3271-E2DF-46BA-97AF-824870EB0D98}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F95CEA76-EB13-4C88-9FE4-F7244DE16E3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F95CEA76-EB13-4C88-9FE4-F7244DE16E3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F95CEA76-EB13-4C88-9FE4-F7244DE16E3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F95CEA76-EB13-4C88-9FE4-F7244DE16E3D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F247757A-B606-4C63-904B-AFCDEE5088C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F247757A-B606-4C63-904B-AFCDEE5088C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F247757A-B606-4C63-904B-AFCDEE5088C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F247757A-B606-4C63-904B-AFCDEE5088C0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

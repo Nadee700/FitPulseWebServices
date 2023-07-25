@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace AuthenticationService
+namespace FitPulse_Authentication_Service
 {
     public class Program
     {

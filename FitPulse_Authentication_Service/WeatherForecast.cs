@@ -1,6 +1,6 @@
 using System;
 
-namespace AuthenticationService
+namespace FitPulse_Authentication_Service
 {
     public class WeatherForecast
     {
