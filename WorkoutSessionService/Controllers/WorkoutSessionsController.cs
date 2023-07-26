@@ -21,9 +21,9 @@ namespace WorkoutService.Controllers
 
         [HttpGet]
         [Route("api/[controller]")]
-        public IActionResult GetWorkoutSessions()
+        public IActionResult GetWorkoutSessions([FromHeader] string userId)
         {
-            var workoutSessions = _workoutSessionData.GetWorkoutSessions();
+            var workoutSessions = _workoutSessionData.GetWorkoutSessions(userId);
             return Ok(workoutSessions);
         }
 

@@ -44,6 +44,9 @@ namespace WorkoutSessionService.Migrations
                     b.Property<int>("ModeID")
                         .HasColumnType("int");
 
+                    b.Property<string>("UId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.ToTable("WorkoutSessions");

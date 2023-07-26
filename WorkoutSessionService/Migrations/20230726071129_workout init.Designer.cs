@@ -10,8 +10,8 @@ using WorkoutService.DBContext;
 namespace WorkoutSessionService.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20230725193646_iniitt")]
-    partial class iniitt
+    [Migration("20230726071129_workout init")]
+    partial class workoutinit
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -45,6 +45,9 @@ namespace WorkoutSessionService.Migrations
 
                     b.Property<int>("ModeID")
                         .HasColumnType("int");
+
+                    b.Property<string>("UId")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 

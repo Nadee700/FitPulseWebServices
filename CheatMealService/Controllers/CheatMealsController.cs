@@ -21,9 +21,9 @@ namespace CheatMealService.Controllers
 
         [HttpGet]
         [Route("api/[controller]")]
-        public IActionResult GetCheatMeals()
+        public IActionResult GetCheatMeals([FromHeader] string userId)
         {
-            var cheatMeals = _cheatMealData.GetCheatMeals();
+            var cheatMeals = _cheatMealData.GetCheatMeals(userId);
             return Ok(cheatMeals);
         }
 
@@ -84,7 +84,6 @@ namespace CheatMealService.Controllers
                 return NotFound("Cheat Meal not found for this id");
             }
 
-            cheatMeal.Id = id;
             var editedCheatMeal = _cheatMealData.EditCheatMeal(cheatMeal);
             return Ok(editedCheatMeal);
         }

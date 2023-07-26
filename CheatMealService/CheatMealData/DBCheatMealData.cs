@@ -54,9 +54,9 @@ namespace CheatMealService.CheatMealData
             return _cheatMealContext.CheatMeals.SingleOrDefault(x => x.Id == id);
         }
 
-        public List<CheatMeal> GetCheatMeals()
+        public List<CheatMeal> GetCheatMeals(string userId)
         {
-            return _cheatMealContext.CheatMeals.ToList();
+            return _cheatMealContext.CheatMeals.Where(cheatmeal => cheatmeal.UId == userId).ToList();
         }
     }
 }

@@ -51,9 +51,9 @@ namespace WorkoutService.WorkoutSessionData
             return _workoutDBContext.WorkoutSessions.Find(id);
         }
 
-        public List<WorkoutSession> GetWorkoutSessions()
+        public List<WorkoutSession> GetWorkoutSessions(string userId)
         {
-            return _workoutDBContext.WorkoutSessions.ToList();
+            return _workoutDBContext.WorkoutSessions.Where(workout => workout.UId == userId).ToList();
         }
     }
 }

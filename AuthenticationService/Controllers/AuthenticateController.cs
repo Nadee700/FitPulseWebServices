@@ -41,21 +41,56 @@ namespace FitPulse_Authentication_Service.Controllers
             {
                 Email = model.Email,
                 SecurityStamp = Guid.NewGuid().ToString(),
-                UserName = model.UserName
+                UserName = model.UserName,
+                FirstName = model.FirstName,
+                LastName = model.LastName,
+                Age = model.Age,
+                Height = model.Height,
+                Weight = model.Weight,
+                Gender = model.Gender,
+                DailyCalorieBurnGoal = model.DailyCalorieBurnGoal,
+                DailyWorkoutGoal = model.DailyWorkoutGoal,
+                DailyDistanceGoal = model.DailyDistanceGoal
             };
+
             var result = await userManager.CreateAsync(user, model.Password);
             if (!result.Succeeded)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, new Response { Status = "Error", Message = "User Creation Failed" });
             }
-            return Ok(new Response { Status = "Success", Message = "User Registered Successfully !!!" });
+
+            // User registration successful, generate JWT token
+            var authClaims = new List<Claim>
+            {
+                new Claim(ClaimTypes.Name, user.UserName),
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            };
+
+            var authSigninKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Secret"]));
+
+            var token = new JwtSecurityToken(
+                issuer: _configuration["JWT:ValidIssuer"],
+                audience: _configuration["JWT:ValidAudiience"],
+                expires: DateTime.Now.AddHours(3), // Set the expiration time for the token
+                claims: authClaims,
+                signingCredentials: new SigningCredentials(authSigninKey, SecurityAlgorithms.HmacSha256)
+            );
+
+            // Return this as a object to the front end
+            return Ok(new
+            {
+                token = new JwtSecurityTokenHandler().WriteToken(token),
+                expiration = token.ValidTo,
+                User = user
+            });
         }
+
 
         [HttpPost]
         [Route("Login")]
         public async Task<IActionResult> Login([FromBody] LoginModel model)
         {
-            var user = await userManager.FindByNameAsync(model.UserName);
+            var user = await userManager.FindByNameAsync(model.Email);
             if(user!=null && await userManager.CheckPasswordAsync(user, model.Password))
             {
                 var userRoles = await userManager.GetRolesAsync(user);
@@ -78,11 +113,14 @@ namespace FitPulse_Authentication_Service.Controllers
                     claims: authClaims,
                     signingCredentials: new SigningCredentials(authSigninKey, SecurityAlgorithms.HmacSha256)
                 );
+
+
+                // Return this as a object to the front end
                 return Ok(new
                 {
                     token = new JwtSecurityTokenHandler().WriteToken(token),
                     expiration = token.ValidTo,
-                    User = user.UserName
+                    User = user
                 });   
             }
             return Unauthorized();

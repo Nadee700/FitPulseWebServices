@@ -39,7 +39,7 @@ namespace CheatMealService
                 c.SwaggerDoc("v1", new OpenApiInfo
                 {
                     Version = "v1",
-                    Title = "Implement Swagger UI",
+                    Title = "Cheat meal service Swagger UI",
                     Description = "A simple example to Implement Swagger UI",
                 });
             });

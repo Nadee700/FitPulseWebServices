@@ -8,7 +8,7 @@ namespace CheatMealService.CheatMealData
 {
     public interface ICheatMealData
     {
-        List<CheatMeal> GetCheatMeals();
+        List<CheatMeal> GetCheatMeals(string userId);
 
         CheatMeal GetCheatMeal(int id);
 

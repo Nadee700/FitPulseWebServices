@@ -8,7 +8,7 @@ namespace WorkoutService.WorkoutSessionData
 {
    public interface IWorkoutSession
     {
-        List<WorkoutSession> GetWorkoutSessions();
+        List<WorkoutSession> GetWorkoutSessions(string userId);
 
         WorkoutSession GetWorkoutSession(int id);
 

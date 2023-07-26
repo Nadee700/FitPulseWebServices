@@ -16,5 +16,15 @@ namespace FitPulse_Authentication_Service.Authentication
 
         [Required(ErrorMessage = "Password is required")]
         public string Password { get; set; }
+
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public int Age { get; set; }
+        public double Height { get; set; }
+        public double Weight { get; set; }
+        public string Gender { get; set; }
+        public double DailyCalorieBurnGoal { get; set; }
+        public double DailyWorkoutGoal { get; set; }
+        public double DailyDistanceGoal { get; set; }
     }
 }

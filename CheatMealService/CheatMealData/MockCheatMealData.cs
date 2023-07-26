@@ -50,7 +50,7 @@ public class MockCheatMealData : ICheatMealData
         return existingMeal;
     }
 
-    public List<CheatMeal> GetCheatMeals()
+    public List<CheatMeal> GetCheatMeals(string userId)
     {
         return cheatMeals;
     }

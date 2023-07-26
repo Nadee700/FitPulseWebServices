@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace WorkoutSessionService.Migrations
 {
-    public partial class iniitt : Migration
+    public partial class workoutinit : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -13,6 +13,7 @@ namespace WorkoutSessionService.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
+                    UId = table.Column<string>(nullable: true),
                     Distance = table.Column<double>(nullable: false),
                     Duration = table.Column<double>(nullable: false),
                     CaloryPerMinute = table.Column<double>(nullable: false),
